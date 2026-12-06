@@ -1,6 +1,6 @@
 {
   "info": {
-    "_postman_id": "fbde58ed-538a-4db1-8e88-ada47373d8b1",
+    "_postman_id": "eb12beeb-846d-4c4e-91e2-7a414adfdca3",
     "name": "COMP3123 Assignment 2 - Employee Management API",
     "description": "Updated Assignment 1 collection: auth, employee CRUD, NEW search API, profile picture upload, two-user ownership tests, validation and rate-limit checks.\n\nRun the folders in order (Collection Runner works too). Tokens and ids are saved into collection variables automatically. Requests that upload a file need you to choose a file in the Body tab (Postman cannot ship binary files inside a collection).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
@@ -37,6 +37,14 @@
     {
       "key": "empB",
       "value": ""
+    },
+    {
+      "key": "empEmail",
+      "value": ""
+    },
+    {
+      "key": "picFile",
+      "value": ""
     }
   ],
   "item": [
@@ -48,15 +56,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/health",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "health"
-              ]
-            }
+            "url": "{{baseUrl}}/health"
           },
           "event": [
             {
@@ -87,16 +87,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{apiUrl}}/user/signup",
-              "host": [
-                "{{apiUrl}}"
-              ],
-              "path": [
-                "user",
-                "signup"
-              ]
-            },
+            "url": "{{apiUrl}}/user/signup",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"username\": \"user_a\",\n  \"email\": \"usera@example.com\",\n  \"password\": \"Passw0rd!A\"\n}",
@@ -130,16 +121,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{apiUrl}}/user/signup",
-              "host": [
-                "{{apiUrl}}"
-              ],
-              "path": [
-                "user",
-                "signup"
-              ]
-            },
+            "url": "{{apiUrl}}/user/signup",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"username\": \"user_b\",\n  \"email\": \"userb@example.com\",\n  \"password\": \"Passw0rd!B\"\n}",
@@ -172,16 +154,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{apiUrl}}/user/signup",
-              "host": [
-                "{{apiUrl}}"
-              ],
-              "path": [
-                "user",
-                "signup"
-              ]
-            },
+            "url": "{{apiUrl}}/user/signup",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"username\": \"user_a\",\n  \"email\": \"usera@example.com\",\n  \"password\": \"Passw0rd!A\"\n}",
@@ -214,16 +187,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{apiUrl}}/user/signup",
-              "host": [
-                "{{apiUrl}}"
-              ],
-              "path": [
-                "user",
-                "signup"
-              ]
-            },
+            "url": "{{apiUrl}}/user/signup",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"username\": \"x\",\n  \"email\": \"not-an-email\",\n  \"password\": \"weak\"\n}",
@@ -257,16 +221,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{apiUrl}}/user/login",
-              "host": [
-                "{{apiUrl}}"
-              ],
-              "path": [
-                "user",
-                "login"
-              ]
-            },
+            "url": "{{apiUrl}}/user/login",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"username\": \"user_a\",\n  \"password\": \"Passw0rd!A\"\n}",
@@ -301,16 +256,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{apiUrl}}/user/login",
-              "host": [
-                "{{apiUrl}}"
-              ],
-              "path": [
-                "user",
-                "login"
-              ]
-            },
+            "url": "{{apiUrl}}/user/login",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"email\": \"userb@example.com\",\n  \"password\": \"Passw0rd!B\"\n}",
@@ -344,16 +290,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{apiUrl}}/user/login",
-              "host": [
-                "{{apiUrl}}"
-              ],
-              "path": [
-                "user",
-                "login"
-              ]
-            },
+            "url": "{{apiUrl}}/user/login",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"username\": \"user_a\",\n  \"password\": \"WrongPass1!\"\n}",
@@ -386,16 +323,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{apiUrl}}/user/login",
-              "host": [
-                "{{apiUrl}}"
-              ],
-              "path": [
-                "user",
-                "login"
-              ]
-            },
+            "url": "{{apiUrl}}/user/login",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"password\": \"\"\n}",
@@ -437,19 +365,10 @@
                 "value": "Bearer {{tokenA}}"
               }
             ],
-            "url": {
-              "raw": "{{apiUrl}}/emp/employees",
-              "host": [
-                "{{apiUrl}}"
-              ],
-              "path": [
-                "emp",
-                "employees"
-              ]
-            },
+            "url": "{{apiUrl}}/emp/employees",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"first_name\": \"Jane\",\n  \"last_name\": \"Doe\",\n  \"email\": \"jane.doe@example.com\",\n  \"position\": \"Senior Developer\",\n  \"salary\": 95000,\n  \"date_of_joining\": \"2023-08-01\",\n  \"department\": \"Engineering\"\n}",
+              "raw": "{\n  \"first_name\": \"Jane\",\n  \"last_name\": \"Doe\",\n  \"email\": \"{{empEmail}}\",\n  \"position\": \"Senior Developer\",\n  \"salary\": 95000,\n  \"date_of_joining\": \"2023-08-01\",\n  \"department\": \"Engineering\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -458,6 +377,16 @@
             }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Unique email per run so the collection can be re-run without 409 duplicates",
+                  "pm.collectionVariables.set('empEmail', 'jane.postman.' + Date.now() + '@example.com');"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -481,16 +410,7 @@
                 "value": "Bearer {{tokenA}}"
               }
             ],
-            "url": {
-              "raw": "{{apiUrl}}/emp/employees",
-              "host": [
-                "{{apiUrl}}"
-              ],
-              "path": [
-                "emp",
-                "employees"
-              ]
-            },
+            "url": "{{apiUrl}}/emp/employees",
             "body": {
               "mode": "formdata",
               "formdata": [
@@ -506,7 +426,7 @@
                 },
                 {
                   "key": "email",
-                  "value": "arjun.patel@example.com",
+                  "value": "arjun.postman.{{$timestamp}}@example.com",
                   "type": "text"
                 },
                 {
@@ -546,7 +466,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Status is 201', () => pm.response.to.have.status(201));",
-                  "const e = pm.response.json().employee; pm.collectionVariables.set('empAPic', e.employee_id); pm.collectionVariables.set('picPath', e.profile_picture || '');",
+                  "const e = pm.response.json().employee; pm.collectionVariables.set('empAPic', e.employee_id); pm.collectionVariables.set('picPath', e.profile_picture || ''); pm.collectionVariables.set('picFile', (e.profile_picture || '').split('/').pop());",
                   "pm.test('Picture stored with safe random name', () => pm.expect(e.profile_picture).to.match(/^\\/uploads\\/[a-f0-9-]{36}\\.(jpg|png|webp)$/));"
                 ]
               }
@@ -567,16 +487,7 @@
                 "value": "Bearer {{tokenA}}"
               }
             ],
-            "url": {
-              "raw": "{{apiUrl}}/emp/employees",
-              "host": [
-                "{{apiUrl}}"
-              ],
-              "path": [
-                "emp",
-                "employees"
-              ]
-            },
+            "url": "{{apiUrl}}/emp/employees",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"first_name\": \"Jane\",\n  \"last_name\": \"Doe\",\n  \"email\": \"bad\",\n  \"position\": \"Senior Developer\",\n  \"salary\": -10,\n  \"date_of_joining\": \"31-12-2020\",\n  \"department\": \"Engineering\"\n}",
@@ -613,19 +524,10 @@
                 "value": "Bearer {{tokenA}}"
               }
             ],
-            "url": {
-              "raw": "{{apiUrl}}/emp/employees",
-              "host": [
-                "{{apiUrl}}"
-              ],
-              "path": [
-                "emp",
-                "employees"
-              ]
-            },
+            "url": "{{apiUrl}}/emp/employees",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"first_name\": \"Jane\",\n  \"last_name\": \"Doe\",\n  \"email\": \"jane.doe@example.com\",\n  \"position\": \"Senior Developer\",\n  \"salary\": 95000,\n  \"date_of_joining\": \"2023-08-01\",\n  \"department\": \"Engineering\"\n}",
+              "raw": "{\n  \"first_name\": \"Jane\",\n  \"last_name\": \"Doe\",\n  \"email\": \"{{empEmail}}\",\n  \"position\": \"Senior Developer\",\n  \"salary\": 95000,\n  \"date_of_joining\": \"2023-08-01\",\n  \"department\": \"Engineering\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -655,16 +557,7 @@
                 "value": "Bearer {{tokenA}}"
               }
             ],
-            "url": {
-              "raw": "{{apiUrl}}/emp/employees",
-              "host": [
-                "{{apiUrl}}"
-              ],
-              "path": [
-                "emp",
-                "employees"
-              ]
-            }
+            "url": "{{apiUrl}}/emp/employees"
           },
           "event": [
             {
@@ -689,17 +582,7 @@
                 "value": "Bearer {{tokenA}}"
               }
             ],
-            "url": {
-              "raw": "{{apiUrl}}/emp/employees/{{empA}}",
-              "host": [
-                "{{apiUrl}}"
-              ],
-              "path": [
-                "emp",
-                "employees",
-                "{{empA}}"
-              ]
-            }
+            "url": "{{apiUrl}}/emp/employees/{{empA}}"
           },
           "event": [
             {
@@ -718,13 +601,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{baseUrl}}{{picPath}}",
-              "host": [
-                "{{baseUrl}}{{picPath}}"
-              ],
-              "path": []
-            }
+            "url": "{{baseUrl}}/uploads/{{picFile}}"
           },
           "event": [
             {
@@ -753,17 +630,7 @@
                 "value": "Bearer {{tokenA}}"
               }
             ],
-            "url": {
-              "raw": "{{apiUrl}}/emp/employees/{{empA}}",
-              "host": [
-                "{{apiUrl}}"
-              ],
-              "path": [
-                "emp",
-                "employees",
-                "{{empA}}"
-              ]
-            },
+            "url": "{{apiUrl}}/emp/employees/{{empA}}",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"position\": \"Lead Developer\",\n  \"salary\": 105000\n}",
@@ -797,17 +664,7 @@
                 "value": "Bearer {{tokenA}}"
               }
             ],
-            "url": {
-              "raw": "{{apiUrl}}/emp/employees/{{empAPic}}",
-              "host": [
-                "{{apiUrl}}"
-              ],
-              "path": [
-                "emp",
-                "employees",
-                "{{empAPic}}"
-              ]
-            },
+            "url": "{{apiUrl}}/emp/employees/{{empAPic}}",
             "body": {
               "mode": "formdata",
               "formdata": [
@@ -832,7 +689,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Status is 200', () => pm.response.to.have.status(200));",
-                  "pm.collectionVariables.set('picPath', pm.response.json().employee.profile_picture || '');"
+                  "const p = pm.response.json().employee.profile_picture || ''; pm.collectionVariables.set('picPath', p); pm.collectionVariables.set('picFile', p.split('/').pop());"
                 ]
               }
             }
@@ -848,17 +705,7 @@
                 "value": "Bearer {{tokenA}}"
               }
             ],
-            "url": {
-              "raw": "{{apiUrl}}/emp/employees/{{empA}}",
-              "host": [
-                "{{apiUrl}}"
-              ],
-              "path": [
-                "emp",
-                "employees",
-                "{{empA}}"
-              ]
-            },
+            "url": "{{apiUrl}}/emp/employees/{{empA}}",
             "body": {
               "mode": "formdata",
               "formdata": [
@@ -895,17 +742,7 @@
                 "value": "Bearer {{tokenA}}"
               }
             ],
-            "url": {
-              "raw": "{{apiUrl}}/emp/employees/{{empA}}",
-              "host": [
-                "{{apiUrl}}"
-              ],
-              "path": [
-                "emp",
-                "employees",
-                "{{empA}}"
-              ]
-            },
+            "url": "{{apiUrl}}/emp/employees/{{empA}}",
             "body": {
               "mode": "formdata",
               "formdata": [
@@ -942,17 +779,7 @@
                 "value": "Bearer {{tokenA}}"
               }
             ],
-            "url": {
-              "raw": "{{apiUrl}}/emp/employees/not-an-id",
-              "host": [
-                "{{apiUrl}}"
-              ],
-              "path": [
-                "emp",
-                "employees",
-                "not-an-id"
-              ]
-            }
+            "url": "{{apiUrl}}/emp/employees/not-an-id"
           },
           "event": [
             {
@@ -976,17 +803,7 @@
                 "value": "Bearer {{tokenA}}"
               }
             ],
-            "url": {
-              "raw": "{{apiUrl}}/emp/employees/64b7f0f0f0f0f0f0f0f0f0f0",
-              "host": [
-                "{{apiUrl}}"
-              ],
-              "path": [
-                "emp",
-                "employees",
-                "64b7f0f0f0f0f0f0f0f0f0f0"
-              ]
-            }
+            "url": "{{apiUrl}}/emp/employees/64b7f0f0f0f0f0f0f0f0f0f0"
           },
           "event": [
             {
@@ -1005,16 +822,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{apiUrl}}/emp/employees",
-              "host": [
-                "{{apiUrl}}"
-              ],
-              "path": [
-                "emp",
-                "employees"
-              ]
-            }
+            "url": "{{apiUrl}}/emp/employees"
           },
           "event": [
             {
@@ -1038,16 +846,7 @@
                 "value": "Bearer invalid.token.value"
               }
             ],
-            "url": {
-              "raw": "{{apiUrl}}/emp/employees",
-              "host": [
-                "{{apiUrl}}"
-              ],
-              "path": [
-                "emp",
-                "employees"
-              ]
-            }
+            "url": "{{apiUrl}}/emp/employees"
           },
           "event": [
             {
@@ -1075,16 +874,7 @@
                 "value": "Bearer {{tokenA}}"
               }
             ],
-            "url": {
-              "raw": "{{apiUrl}}/emp/employees",
-              "host": [
-                "{{apiUrl}}"
-              ],
-              "path": [
-                "emp",
-                "employees"
-              ]
-            },
+            "url": "{{apiUrl}}/emp/employees",
             "body": {
               "mode": "raw",
               "raw": "{\"first_name\": \"Jane\",",
@@ -1122,23 +912,7 @@
                 "value": "Bearer {{tokenA}}"
               }
             ],
-            "url": {
-              "raw": "{{apiUrl}}/emp/employees/search?department=engineering",
-              "host": [
-                "{{apiUrl}}"
-              ],
-              "path": [
-                "emp",
-                "employees",
-                "search"
-              ],
-              "query": [
-                {
-                  "key": "department",
-                  "value": "engineering"
-                }
-              ]
-            }
+            "url": "{{apiUrl}}/emp/employees/search?department=engineering"
           },
           "event": [
             {
@@ -1163,23 +937,7 @@
                 "value": "Bearer {{tokenA}}"
               }
             ],
-            "url": {
-              "raw": "{{apiUrl}}/emp/employees/search?position=LEAD",
-              "host": [
-                "{{apiUrl}}"
-              ],
-              "path": [
-                "emp",
-                "employees",
-                "search"
-              ],
-              "query": [
-                {
-                  "key": "position",
-                  "value": "LEAD"
-                }
-              ]
-            }
+            "url": "{{apiUrl}}/emp/employees/search?position=LEAD"
           },
           "event": [
             {
@@ -1203,27 +961,7 @@
                 "value": "Bearer {{tokenA}}"
               }
             ],
-            "url": {
-              "raw": "{{apiUrl}}/emp/employees/search?department=quality&position=qa",
-              "host": [
-                "{{apiUrl}}"
-              ],
-              "path": [
-                "emp",
-                "employees",
-                "search"
-              ],
-              "query": [
-                {
-                  "key": "department",
-                  "value": "quality"
-                },
-                {
-                  "key": "position",
-                  "value": "qa"
-                }
-              ]
-            }
+            "url": "{{apiUrl}}/emp/employees/search?department=quality&position=qa"
           },
           "event": [
             {
@@ -1247,23 +985,7 @@
                 "value": "Bearer {{tokenA}}"
               }
             ],
-            "url": {
-              "raw": "{{apiUrl}}/emp/employees/search?department=Astronauts",
-              "host": [
-                "{{apiUrl}}"
-              ],
-              "path": [
-                "emp",
-                "employees",
-                "search"
-              ],
-              "query": [
-                {
-                  "key": "department",
-                  "value": "Astronauts"
-                }
-              ]
-            }
+            "url": "{{apiUrl}}/emp/employees/search?department=Astronauts"
           },
           "event": [
             {
@@ -1288,23 +1010,7 @@
                 "value": "Bearer {{tokenA}}"
               }
             ],
-            "url": {
-              "raw": "{{apiUrl}}/emp/employees/search?department=.*",
-              "host": [
-                "{{apiUrl}}"
-              ],
-              "path": [
-                "emp",
-                "employees",
-                "search"
-              ],
-              "query": [
-                {
-                  "key": "department",
-                  "value": ".*"
-                }
-              ]
-            }
+            "url": "{{apiUrl}}/emp/employees/search?department=.*"
           },
           "event": [
             {
@@ -1329,17 +1035,7 @@
                 "value": "Bearer {{tokenA}}"
               }
             ],
-            "url": {
-              "raw": "{{apiUrl}}/emp/employees/search",
-              "host": [
-                "{{apiUrl}}"
-              ],
-              "path": [
-                "emp",
-                "employees",
-                "search"
-              ]
-            }
+            "url": "{{apiUrl}}/emp/employees/search"
           },
           "event": [
             {
@@ -1363,23 +1059,7 @@
                 "value": "Bearer {{tokenA}}"
               }
             ],
-            "url": {
-              "raw": "{{apiUrl}}/emp/employees/search?salary=1",
-              "host": [
-                "{{apiUrl}}"
-              ],
-              "path": [
-                "emp",
-                "employees",
-                "search"
-              ],
-              "query": [
-                {
-                  "key": "salary",
-                  "value": "1"
-                }
-              ]
-            }
+            "url": "{{apiUrl}}/emp/employees/search?salary=1"
           },
           "event": [
             {
@@ -1412,19 +1092,10 @@
                 "value": "Bearer {{tokenB}}"
               }
             ],
-            "url": {
-              "raw": "{{apiUrl}}/emp/employees",
-              "host": [
-                "{{apiUrl}}"
-              ],
-              "path": [
-                "emp",
-                "employees"
-              ]
-            },
+            "url": "{{apiUrl}}/emp/employees",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"first_name\": \"Bob\",\n  \"last_name\": \"Smith\",\n  \"email\": \"bob.smith@example.com\",\n  \"position\": \"Developer\",\n  \"salary\": 95000,\n  \"date_of_joining\": \"2023-08-01\",\n  \"department\": \"Engineering\"\n}",
+              "raw": "{\n  \"first_name\": \"Bob\",\n  \"last_name\": \"Smith\",\n  \"email\": \"bob.postman.{{$timestamp}}@example.com\",\n  \"position\": \"Developer\",\n  \"salary\": 95000,\n  \"date_of_joining\": \"2023-08-01\",\n  \"department\": \"Engineering\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1438,8 +1109,8 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('201 Created (or 409 if re-run)', () => pm.expect(pm.response.code).to.be.oneOf([201,409]));",
-                  "if (pm.response.code === 201) pm.collectionVariables.set('empB', pm.response.json().employee_id);"
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('empB', pm.response.json().employee_id);"
                 ]
               }
             }
@@ -1455,16 +1126,7 @@
                 "value": "Bearer {{tokenB}}"
               }
             ],
-            "url": {
-              "raw": "{{apiUrl}}/emp/employees",
-              "host": [
-                "{{apiUrl}}"
-              ],
-              "path": [
-                "emp",
-                "employees"
-              ]
-            }
+            "url": "{{apiUrl}}/emp/employees"
           },
           "event": [
             {
@@ -1489,23 +1151,7 @@
                 "value": "Bearer {{tokenB}}"
               }
             ],
-            "url": {
-              "raw": "{{apiUrl}}/emp/employees/search?department=engineering",
-              "host": [
-                "{{apiUrl}}"
-              ],
-              "path": [
-                "emp",
-                "employees",
-                "search"
-              ],
-              "query": [
-                {
-                  "key": "department",
-                  "value": "engineering"
-                }
-              ]
-            }
+            "url": "{{apiUrl}}/emp/employees/search?department=engineering"
           },
           "event": [
             {
@@ -1530,17 +1176,7 @@
                 "value": "Bearer {{tokenB}}"
               }
             ],
-            "url": {
-              "raw": "{{apiUrl}}/emp/employees/{{empA}}",
-              "host": [
-                "{{apiUrl}}"
-              ],
-              "path": [
-                "emp",
-                "employees",
-                "{{empA}}"
-              ]
-            }
+            "url": "{{apiUrl}}/emp/employees/{{empA}}"
           },
           "event": [
             {
@@ -1568,17 +1204,7 @@
                 "value": "Bearer {{tokenB}}"
               }
             ],
-            "url": {
-              "raw": "{{apiUrl}}/emp/employees/{{empA}}",
-              "host": [
-                "{{apiUrl}}"
-              ],
-              "path": [
-                "emp",
-                "employees",
-                "{{empA}}"
-              ]
-            },
+            "url": "{{apiUrl}}/emp/employees/{{empA}}",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"position\": \"Hacked\"\n}",
@@ -1611,17 +1237,7 @@
                 "value": "Bearer {{tokenB}}"
               }
             ],
-            "url": {
-              "raw": "{{apiUrl}}/emp/employees/{{empAPic}}",
-              "host": [
-                "{{apiUrl}}"
-              ],
-              "path": [
-                "emp",
-                "employees",
-                "{{empAPic}}"
-              ]
-            },
+            "url": "{{apiUrl}}/emp/employees/{{empAPic}}",
             "body": {
               "mode": "formdata",
               "formdata": [
@@ -1656,22 +1272,7 @@
                 "value": "Bearer {{tokenB}}"
               }
             ],
-            "url": {
-              "raw": "{{apiUrl}}/emp/employees?eid={{empA}}",
-              "host": [
-                "{{apiUrl}}"
-              ],
-              "path": [
-                "emp",
-                "employees"
-              ],
-              "query": [
-                {
-                  "key": "eid",
-                  "value": "{{empA}}"
-                }
-              ]
-            }
+            "url": "{{apiUrl}}/emp/employees?eid={{empA}}"
           },
           "event": [
             {
@@ -1695,17 +1296,7 @@
                 "value": "Bearer {{tokenA}}"
               }
             ],
-            "url": {
-              "raw": "{{apiUrl}}/emp/employees/{{empB}}",
-              "host": [
-                "{{apiUrl}}"
-              ],
-              "path": [
-                "emp",
-                "employees",
-                "{{empB}}"
-              ]
-            }
+            "url": "{{apiUrl}}/emp/employees/{{empB}}"
           },
           "event": [
             {
@@ -1734,16 +1325,7 @@
                 "value": "Bearer {{tokenA}}"
               }
             ],
-            "url": {
-              "raw": "{{apiUrl}}/emp/employees",
-              "host": [
-                "{{apiUrl}}"
-              ],
-              "path": [
-                "emp",
-                "employees"
-              ]
-            }
+            "url": "{{apiUrl}}/emp/employees"
           },
           "event": [
             {
@@ -1767,22 +1349,7 @@
                 "value": "Bearer {{tokenA}}"
               }
             ],
-            "url": {
-              "raw": "{{apiUrl}}/emp/employees?eid={{empAPic}}",
-              "host": [
-                "{{apiUrl}}"
-              ],
-              "path": [
-                "emp",
-                "employees"
-              ],
-              "query": [
-                {
-                  "key": "eid",
-                  "value": "{{empAPic}}"
-                }
-              ]
-            }
+            "url": "{{apiUrl}}/emp/employees?eid={{empAPic}}"
           },
           "event": [
             {
@@ -1806,17 +1373,7 @@
                 "value": "Bearer {{tokenA}}"
               }
             ],
-            "url": {
-              "raw": "{{apiUrl}}/emp/employees/{{empAPic}}",
-              "host": [
-                "{{apiUrl}}"
-              ],
-              "path": [
-                "emp",
-                "employees",
-                "{{empAPic}}"
-              ]
-            }
+            "url": "{{apiUrl}}/emp/employees/{{empAPic}}"
           },
           "event": [
             {
@@ -1835,13 +1392,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{baseUrl}}{{picPath}}",
-              "host": [
-                "{{baseUrl}}{{picPath}}"
-              ],
-              "path": []
-            }
+            "url": "{{baseUrl}}/uploads/{{picFile}}"
           },
           "event": [
             {
@@ -1870,16 +1421,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{apiUrl}}/user/login",
-              "host": [
-                "{{apiUrl}}"
-              ],
-              "path": [
-                "user",
-                "login"
-              ]
-            },
+            "url": "{{apiUrl}}/user/login",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"username\": \"user_a\",\n  \"password\": \"WrongPass1!\"\n}",
