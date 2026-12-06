@@ -24,7 +24,7 @@ A secure, full stack employee management application. Users sign up, log in, and
 12. [Testing](#12-testing)
 13. [Sample test credentials](#13-sample-test-credentials)
 14. [Known limitations](#14-known-limitations)
-15. [AI usage](#15-ai-usage)
+
 
 ---
 
