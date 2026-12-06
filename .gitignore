@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Environment files (secrets) - only the .env.example templates are committed
+.env
+.env.*
+!.env.example
+**/.env
+!**/.env.example
+
+# Build output
+frontend/dist/
+frontend/build/
+
+# Uploaded user files and logs (folders kept with .gitkeep)
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/logs/*
+!backend/logs/.gitkeep
+
+# Misc
+npm-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+coverage/
