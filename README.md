@@ -556,18 +556,43 @@ Requests that upload a file need a file selected in the Body tab (Postman cannot
 
 `backend/tests/api.test.js` covers health, signup/login, hashing, token errors, CRUD, picture upload/replacement/deletion, type/size/spoofed-content rejection, search (scoping, case, partial, regex safety, validation), the two-user rules, CORS and rate limiting. See [4.6](#46-run-the-api-tests).
 
-### Screenshot checklist (save in `docs/screenshots/`)
+### Screenshots
 
-- [ ] mongo-express: `users` collection (hashed passwords), `employees` collection (`user` ownership field and `profile_picture`)
-- [ ] Signup and login (including validation errors)
-- [ ] Employee list, add, view, update, delete confirmation
-- [ ] Search results and "no results"
-- [ ] Picture upload success, wrong type rejected, too large rejected
-- [ ] Protected route redirect and logout + back button
-- [ ] 429 message in the UI and in Postman
-- [ ] `/health` response and `docker compose ps` showing `healthy`
-- [ ] `backend/logs/app.log` contents
-- [ ] Two-user test (A cannot open B's employee and vice versa)
+All evidence is in [`docs/screenshots/`](docs/screenshots/).
+
+| # | Screenshot | What it shows |
+|---|---|---|
+| 01 | [01_docker_compose_ps.png](docs/screenshots/01_docker_compose_ps.png) | All four containers up; backend, frontend and mongo healthy; MongoDB has no host port |
+| 02 | [02_health.png](docs/screenshots/02_health.png) | `GET /health` → `status: ok`, `database: connected` |
+| 03 | [03_protected_redirect.png](docs/screenshots/03_protected_redirect.png) | Visiting `/employees` while logged out redirects to `/login` |
+| 04 | [04_signup_validation.png](docs/screenshots/04_signup_validation.png) | Client-side signup validation errors |
+| 05 | [05_signup_success.png](docs/screenshots/05_signup_success.png) | Successful signup redirects to login with the username pre-filled |
+| 06 | [06_signup_duplicate.png](docs/screenshots/06_signup_duplicate.png) | User already exists (409) |
+| 07 | [07_login_invalid.png](docs/screenshots/07_login_invalid.png) | Invalid credentials (401) |
+| 08 | [08_empty_list.png](docs/screenshots/08_empty_list.png) | Successful login: empty state, welcome toast, logged-in navigation bar |
+| 09 | [09_upload_wrong_type.png](docs/screenshots/09_upload_wrong_type.png) | Wrong file type (PDF) rejected |
+| 10 | [10_upload_too_large.png](docs/screenshots/10_upload_too_large.png) | Image larger than 2 MB rejected |
+| 11 | [11_picture_preview.png](docs/screenshots/11_picture_preview.png) | Preview of the selected picture before upload |
+| 12 | [12_employee_list.png](docs/screenshots/12_employee_list.png) | Employee table with picture thumbnail and placeholder |
+| 13 | [13_employee_details.png](docs/screenshots/13_employee_details.png) | Employee details screen with stored picture |
+| 14 | [14_search_department.png](docs/screenshots/14_search_department.png) | Backend search by department (partial, case-insensitive) |
+| 15 | [15_search_position.png](docs/screenshots/15_search_position.png) | Backend search by position |
+| 16 | [16_search_no_results.png](docs/screenshots/16_search_no_results.png) | Search with no matches |
+| 17 | [17_update_form.png](docs/screenshots/17_update_form.png) | Update form pre-filled, with replace/remove picture options |
+| 18 | [18_delete_confirm.png](docs/screenshots/18_delete_confirm.png) | Delete confirmation dialog |
+| 19 | [19_after_delete.png](docs/screenshots/19_after_delete.png) | Employee deleted with success toast |
+| 20 | [20_logout_back_button.png](docs/screenshots/20_logout_back_button.png) | After logout, the Back button cannot reopen a protected page |
+| 21 | [21_userB_list.png](docs/screenshots/21_userB_list.png) | User B sees only User B's employees |
+| 22 | [22_userB_search.png](docs/screenshots/22_userB_search.png) | User B's search does not return User A's employees |
+| 23 | [23_userB_opens_A_employee.png](docs/screenshots/23_userB_opens_A_employee.png) | User B opening User A's employee URL is blocked (403) |
+| 24 | [24_userA_opens_B_employee.png](docs/screenshots/24_userA_opens_B_employee.png) | User A opening User B's employee URL is blocked (403) |
+| 25 | [25_invalid_token.png](docs/screenshots/25_invalid_token.png) | Tampered token → 401 → session cleared and redirected to login |
+| 26 | [26_rate_limit_429.png](docs/screenshots/26_rate_limit_429.png) | 429 Too Many Requests shown in the UI with a countdown |
+| 27 | [27_logs.png](docs/screenshots/27_logs.png) | `backend/logs/app.log`: 401, 403 and 429 events, no passwords or tokens |
+| 28 | [28_mongo_users.png](docs/screenshots/28_mongo_users.png) | mongo-express: `users` collection with bcrypt-hashed passwords |
+| 29 | [29_mongo_employees.png](docs/screenshots/29_mongo_employees.png) | mongo-express: `employees` with `user` ownership field and `profile_picture` path |
+| 30 | [30_postman_runner.png](docs/screenshots/30_postman_runner.png) | Postman collection run: 61/61 tests passed |
+| 31 | [31_postman_429.png](docs/screenshots/31_postman_429.png) | Postman rate-limit run: 401 until the limit, then 429 |
 
 ## 13. Sample test credentials
 
@@ -585,4 +610,4 @@ Non-sensitive accounts for marking. Create them through the Sign up page (or the
 - Rate limits are kept in memory, so they reset when the backend restarts and are per container (a shared store such as Redis would be needed for several instances).
 - There is no pagination; the list returns all of a user's employees.
 - No password reset or account deletion.
-
+- The automated tests in `backend/tests/` need a MongoDB reachable from the host. Because the Compose MongoDB is intentionally not exposed, testing for this submission was done through the React UI and the Postman collection (61/61 passing).
