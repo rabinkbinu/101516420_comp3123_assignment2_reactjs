@@ -1,0 +1,97 @@
+# COMP 3123 Assignment 2 - MERN stack
+# Start everything with:   docker compose up --build
+# Secrets come from the root .env file (NOT committed). Copy .env.example to .env first.
+
+name: comp3123-assignment2
+
+services:
+  # MongoDB database. No "ports:" section on purpose: the database is only
+  # reachable inside the Compose network (by the backend and mongo-express),
+  # never from the host or the browser.
+  mongo:
+    image: mongo:7.0
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USERNAME:?Set MONGO_ROOT_USERNAME in .env}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?Set MONGO_ROOT_PASSWORD in .env}
+      MONGO_INITDB_DATABASE: comp3123_assignment2
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  # Web UI to inspect the database (users, employees, hashed passwords, profile_picture).
+  # Bound to 127.0.0.1 so it is only reachable from this machine, and protected by basic auth.
+  mongo-express:
+    image: mongo-express:latest
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      ME_CONFIG_MONGODB_URL: mongodb://${MONGO_ROOT_USERNAME}:${MONGO_ROOT_PASSWORD}@mongo:27017/?authSource=admin
+      ME_CONFIG_BASICAUTH: "true"
+      ME_CONFIG_BASICAUTH_ENABLED: "true"
+      ME_CONFIG_BASICAUTH_USERNAME: ${ME_BASICAUTH_USERNAME:?Set ME_BASICAUTH_USERNAME in .env}
+      ME_CONFIG_BASICAUTH_PASSWORD: ${ME_BASICAUTH_PASSWORD:?Set ME_BASICAUTH_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:8081:8081"
+
+  # Express API
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      # Uses the Compose service name "mongo", not localhost
+      MONGODB_URI: mongodb://${MONGO_ROOT_USERNAME}:${MONGO_ROOT_PASSWORD}@mongo:27017/comp3123_assignment2?authSource=admin
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-1h}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:3000}
+      AUTH_RATE_LIMIT_MAX: ${AUTH_RATE_LIMIT_MAX:-10}
+      AUTH_RATE_LIMIT_WINDOW_MINUTES: ${AUTH_RATE_LIMIT_WINDOW_MINUTES:-15}
+      API_RATE_LIMIT_MAX: ${API_RATE_LIMIT_MAX:-300}
+      TRUST_PROXY: ${TRUST_PROXY:-false}
+      MAX_UPLOAD_SIZE_MB: 2
+    ports:
+      - "5000:5000"
+    volumes:
+      # Uploaded profile pictures survive container rebuilds
+      - uploads-data:/app/uploads
+      # Log files are written to ./backend/logs on the host
+      - ./backend/logs:/app/logs
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:5000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  # React app (built with Vite, served by nginx)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        # Baked into the bundle at build time; this is the URL the BROWSER uses to reach the API
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:5000/api/v1}
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "3000:80"
+
+volumes:
+  mongo-data:
+  uploads-data:
